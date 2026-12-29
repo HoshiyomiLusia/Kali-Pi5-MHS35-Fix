@@ -1,0 +1,32 @@
+#!/bin/sh
+# At boot, find the /dev/fbN of the MHS3.5 screen and write X's config for it.
+# fbdev will not follow a symlink, and the number changes when HDMI is attached.
+for f in /sys/class/graphics/fb*; do
+  [ "$(cat "$f/name" 2>/dev/null)" = fb_ili9486 ] && dev=/dev/$(basename "$f") && break
+done
+[ -n "$dev" ] || exit 0
+
+cat > /etc/X11/xorg.conf.d/99-mhs35.conf <<CONF
+# Desktop on the MHS3.5 screen (fbtft framebuffer, 16-bit).
+# Generated at boot by /usr/local/sbin/mhs35-xconf.
+Section "Device"
+    Identifier "MHS35"
+    Driver     "fbdev"
+    Option     "fbdev" "$dev"
+EndSection
+
+Section "Screen"
+    Identifier   "MHS35-screen"
+    Device       "MHS35"
+    DefaultDepth 16
+EndSection
+
+Section "ServerLayout"
+    Identifier "MHS35-layout"
+    Screen     "MHS35-screen"
+EndSection
+
+Section "ServerFlags"
+    Option "AutoAddGPU" "false"
+EndSection
+CONF

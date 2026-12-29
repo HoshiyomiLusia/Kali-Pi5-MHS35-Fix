@@ -1,0 +1,22 @@
+#!/bin/sh
+# Write the udev rule (framebuffer permission + libinput touch matrix for the
+# given rotation), reload udev, then reboot. Shared by install.sh and rotate.sh.
+set -e
+
+dir="$(dirname "$0")"
+angle="$1"
+matrix="$(sh "$dir/mhs35-calib-matrix" "$angle")"
+
+cat > /etc/udev/rules.d/99-mhs35.rules <<EOF
+SUBSYSTEM=="graphics", KERNEL=="fb[0-9]*", ATTR{name}=="fb_ili9486", GROUP="video", MODE="0660"
+SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{name}=="ADS7846 Touchscreen", ENV{LIBINPUT_CALIBRATION_MATRIX}="$matrix"
+EOF
+udevadm control --reload-rules && udevadm trigger || true
+
+if [ "$2" = "--no-reboot" ]; then
+    echo "Done. Reboot to apply: sudo reboot"
+else
+    echo "Done. Rebooting to apply..."
+    sleep 2
+    reboot
+fi

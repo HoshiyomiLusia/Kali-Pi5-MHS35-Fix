@@ -1,0 +1,12 @@
+[Unit]
+Description=Point X at the MHS3.5 SPI screen
+After=systemd-udev-settle.service systemd-modules-load.service
+Before=lightdm.service display-manager.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sh -c "for i in $(seq 1 20); do grep -qs fb_ili9486 /sys/class/graphics/fb*/name && exit 0; sleep 0.5; done"
+ExecStart=/usr/local/sbin/mhs35-xconf
+
+[Install]
+WantedBy=display-manager.service

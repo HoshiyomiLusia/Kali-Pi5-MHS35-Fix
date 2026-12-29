@@ -1,0 +1,21 @@
+#!/bin/sh
+# Print the libinput calibration matrix (6 values) for a rotation, derived from
+# the LCDWiki evdev calibration for this panel. The ADS7846 reports a raw range
+# of 0..4095, so a normalized device coordinate n maps to screen fraction
+#   f = (4095*n - min) / (max - min)
+# per axis; SwapAxes exchanges the screen axes.
+angle="$1"
+dir="$(dirname "$0")"
+file="$dir/99-calibration.conf-mhs35-$angle"
+[ -f "$file" ] || { echo "no calibration for rotate=$angle" >&2; exit 1; }
+
+awk '
+/"Calibration"/ { gsub(/"/, ""); c1=$3; c2=$4; c3=$5; c4=$6 }
+/"SwapAxes"/    { gsub(/"/, ""); s=$3 }
+END {
+    R = 4095
+    ax = R/(c2-c1); cx = -c1/(c2-c1)
+    ay = R/(c4-c3); cy = -c3/(c4-c3)
+    if (s == 1) printf "0 %.5f %.5f %.5f 0 %.5f\n", ax, cx, ay, cy
+    else        printf "%.5f 0 %.5f 0 %.5f %.5f\n", ax, cx, ay, cy
+}' "$file"
