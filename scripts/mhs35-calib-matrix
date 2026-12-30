@@ -6,7 +6,7 @@
 # per axis; SwapAxes exchanges the screen axes.
 angle="$1"
 dir="$(dirname "$0")"
-file="$dir/99-calibration.conf-mhs35-$angle"
+file="$dir/../vendor/99-calibration.conf-mhs35-$angle"
 [ -f "$file" ] || { echo "no calibration for rotate=$angle" >&2; exit 1; }
 
 awk '

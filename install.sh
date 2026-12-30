@@ -9,6 +9,7 @@ REBOOT_ARG=""
 
 cd "$(dirname "$0")"
 VENDOR="./vendor"
+SCRIPTS="./scripts"
 
 if [ "$EUID" -ne 0 ]; then echo "Run as root: sudo ./install.sh"; exit 1; fi
 
@@ -32,8 +33,8 @@ sed -i '/^dtparam=spi=on/d; /^dtoverlay=mhs35/d' "$CONFIG"
 grep -q "fbcon=map:10" "$CMDLINE" || sed -i 's/$/ fbcon=map:10/' "$CMDLINE"
 
 echo "[4/5] Putting the desktop on the SPI screen..."
-install -D -m755 "$VENDOR/mhs35-xconf" /usr/local/sbin/mhs35-xconf
-install -D -m644 "$VENDOR/mhs35-xconf.service" /etc/systemd/system/mhs35-xconf.service
+install -D -m755 "$SCRIPTS/mhs35-xconf" /usr/local/sbin/mhs35-xconf
+install -D -m644 "$SCRIPTS/mhs35-xconf.service" /etc/systemd/system/mhs35-xconf.service
 systemctl enable mhs35-xconf.service
 # Undo the old evdev-based installer if it had disabled libinput.
 if [ -f /etc/X11/xorg.conf.d/40-libinput.conf.disabled ]; then
@@ -41,4 +42,4 @@ if [ -f /etc/X11/xorg.conf.d/40-libinput.conf.disabled ]; then
 fi
 
 echo "[5/5] Calibrating touch and finishing..."
-exec sh "$VENDOR/mhs35-apply" "$ROTATE" $REBOOT_ARG
+exec sh "$SCRIPTS/mhs35-apply" "$ROTATE" $REBOOT_ARG

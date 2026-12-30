@@ -1,7 +1,7 @@
 # MHS3.5 LCD Fix (Kali + Pi 5)
 
 Installer for the MHS3.5 (ILI9486) SPI LCD on a **Raspberry Pi 5** running **Kali Linux**.
-One command puts the Xfce desktop on the 3.5" screen and calibrates its touch.
+One command puts the Xfce desktop on the 3.5" screen and sets up its touch input.
 
 ## Install
 

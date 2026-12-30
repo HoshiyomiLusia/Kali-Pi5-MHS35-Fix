@@ -3,7 +3,7 @@
 set -e
 
 cd "$(dirname "$0")"
-VENDOR="./vendor"
+SCRIPTS="./scripts"
 
 if [ "$EUID" -ne 0 ]; then echo "Run as root: sudo ./rotate.sh [0|90|180|270]"; exit 1; fi
 
@@ -21,4 +21,4 @@ echo "Rotating display to $ANGLE..."
 sed -i "s/^dtoverlay=mhs35:rotate=[0-9]*/dtoverlay=mhs35:rotate=$ANGLE/" "$CONFIG"
 
 echo "Updating touch calibration and finishing..."
-exec sh "$VENDOR/mhs35-apply" "$ANGLE" $REBOOT_ARG
+exec sh "$SCRIPTS/mhs35-apply" "$ANGLE" $REBOOT_ARG
