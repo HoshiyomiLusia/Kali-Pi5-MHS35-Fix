@@ -1,6 +1,4 @@
 #!/bin/bash
-# MHS3.5 LCD installer for Raspberry Pi 5 on Kali Linux.
-# Puts the Xfce desktop on the 3.5" SPI screen and calibrates its touch.
 set -e
 
 ROTATE=270

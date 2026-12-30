@@ -1,6 +1,4 @@
 #!/bin/sh
-# Write the udev rule (framebuffer permission + libinput touch matrix for the
-# given rotation), reload udev, then reboot. Shared by install.sh and rotate.sh.
 set -e
 
 dir="$(dirname "$0")"

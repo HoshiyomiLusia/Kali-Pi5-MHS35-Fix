@@ -1,14 +1,12 @@
 #!/bin/sh
-# At boot, find the /dev/fbN of the MHS3.5 screen and write X's config for it.
-# fbdev will not follow a symlink, and the number changes when HDMI is attached.
+# The fb number changes when HDMI is attached, so resolve it by name, not /dev/fb0.
 for f in /sys/class/graphics/fb*; do
   [ "$(cat "$f/name" 2>/dev/null)" = fb_ili9486 ] && dev=/dev/$(basename "$f") && break
 done
 [ -n "$dev" ] || exit 0
 
 cat > /etc/X11/xorg.conf.d/99-mhs35.conf <<CONF
-# Desktop on the MHS3.5 screen (fbtft framebuffer, 16-bit).
-# Generated at boot by /usr/local/sbin/mhs35-xconf.
+# Regenerated at boot by mhs35-xconf; edits are overwritten.
 Section "Device"
     Identifier "MHS35"
     Driver     "fbdev"

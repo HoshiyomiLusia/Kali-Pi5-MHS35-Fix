@@ -1,5 +1,4 @@
 #!/bin/bash
-# Change the MHS3.5 screen orientation and its matching touch calibration.
 set -e
 
 cd "$(dirname "$0")"
